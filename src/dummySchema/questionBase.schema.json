@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "questionBase.schema.json",
+  "title": "Question Base Schema",
+  "description": "Shared fields for all question types",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the question"
+    },
+    "assessmentId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Foreign key reference to parent assessment"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["mcq", "ordering", "hotspot"],
+      "description": "Discriminator field for polymorphic questions"
+    },
+    "stem": {
+      "type": "string",
+      "description": "The question text/prompt"
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Order in the assessment (zero-indexed)"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"],
+      "description": "Difficulty level"
+    },
+    "bloomsLevel": {
+      "type": "string",
+      "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"],
+      "description": "Bloom's Taxonomy cognitive level"
+    },
+    "learningObjective": {
+      "type": "string",
+      "description": "Required for summative assessments"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Categorization tags for filtering and organization"
+    }
+  },
+  "required": ["id", "assessmentId", "type", "stem", "position"],
+  "examples": [
+    {
+      "id": "q1-uuid",
+      "assessmentId": "a1-uuid",
+      "type": "mcq",
+      "stem": "What is the powerhouse of the cell?",
+      "position": 0,
+      "difficulty": "easy",
+      "bloomsLevel": "remember",
+      "learningObjective": "Identify cellular organelles and their functions",
+      "tags": ["biology", "cell-structure", "organelles"]
+    }
+  ]
+}

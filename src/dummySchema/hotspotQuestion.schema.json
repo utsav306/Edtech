@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "hotspotQuestion.schema.json",
+  "title": "Hotspot Question Schema",
+  "description": "Image-based question where students identify zones on an image",
+  "allOf": [
+    {
+      "$ref": "questionBase.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "hotspot"
+        },
+        "imageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL or path to the image"
+        },
+        "zones": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Array of clickable zones on the image (minimum 1 required)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Unique identifier for the zone"
+              },
+              "x": {
+                "type": "number",
+                "description": "X coordinate (percentage or pixels)"
+              },
+              "y": {
+                "type": "number",
+                "description": "Y coordinate (percentage or pixels)"
+              },
+              "width": {
+                "type": "number",
+                "description": "Zone width"
+              },
+              "height": {
+                "type": "number",
+                "description": "Zone height"
+              },
+              "label": {
+                "type": "string",
+                "description": "Zone label/name"
+              },
+              "isCorrect": {
+                "type": "boolean",
+                "description": "Indicates if this zone is a correct answer"
+              }
+            },
+            "required": ["id", "x", "y", "width", "height"]
+          }
+        }
+      },
+      "required": ["imageUrl", "zones"]
+    }
+  ],
+  "examples": [
+    {
+      "id": "q3-uuid",
+      "assessmentId": "a1-uuid",
+      "type": "hotspot",
+      "stem": "Click on the mitochondria in this cell diagram:",
+      "position": 2,
+      "difficulty": "medium",
+      "bloomsLevel": "apply",
+      "imageUrl": "https://example.com/images/cell-diagram.png",
+      "zones": [
+        {
+          "id": "zone1-uuid",
+          "x": 150,
+          "y": 200,
+          "width": 80,
+          "height": 60,
+          "label": "Mitochondria",
+          "isCorrect": true
+        },
+        {
+          "id": "zone2-uuid",
+          "x": 300,
+          "y": 250,
+          "width": 100,
+          "height": 100,
+          "label": "Nucleus",
+          "isCorrect": false
+        },
+        {
+          "id": "zone3-uuid",
+          "x": 450,
+          "y": 180,
+          "width": 70,
+          "height": 50,
+          "label": "Golgi apparatus",
+          "isCorrect": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "completeAssessment.schema.json",
+  "title": "Complete Assessment Schema",
+  "description": "Full assessment structure with questions - Main entry point schema",
+  "type": "object",
+  "properties": {
+    "assessment": {
+      "$ref": "assessment.schema.json"
+    },
+    "questions": {
+      "type": "array",
+      "description": "Array of questions in this assessment",
+      "items": {
+        "oneOf": [
+          { "$ref": "mcqQuestion.schema.json" },
+          { "$ref": "orderingQuestion.schema.json" },
+          { "$ref": "hotspotQuestion.schema.json" }
+        ]
+      }
+    }
+  },
+  "required": ["assessment", "questions"],
+  "examples": [
+    {
+      "assessment": {
+        "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "title": "Biology Cell Structure Quiz",
+        "mode": "formative",
+        "createdAt": "2026-02-16T10:00:00Z",
+        "updatedAt": "2026-02-16T10:00:00Z"
+      },
+      "questions": [
+        {
+          "id": "q1-uuid",
+          "assessmentId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "type": "mcq",
+          "stem": "What is the powerhouse of the cell?",
+          "position": 0,
+          "difficulty": "easy",
+          "bloomsLevel": "remember",
+          "options": [
+            {
+              "id": "opt1-uuid",
+              "text": "Mitochondria",
+              "isCorrect": true,
+              "feedback": "Correct! Mitochondria produce ATP."
+            },
+            {
+              "id": "opt2-uuid",
+              "text": "Nucleus",
+              "isCorrect": false,
+              "feedback": "Incorrect. The nucleus stores genetic information."
+            }
+          ]
+        },
+        {
+          "id": "q2-uuid",
+          "assessmentId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "type": "ordering",
+          "stem": "Arrange the steps of cellular respiration:",
+          "position": 1,
+          "difficulty": "medium",
+          "bloomsLevel": "understand",
+          "items": [
+            {
+              "id": "item1-uuid",
+              "text": "Glycolysis",
+              "correctPosition": 0
+            },
+            {
+              "id": "item2-uuid",
+              "text": "Krebs Cycle",
+              "correctPosition": 1
+            },
+            {
+              "id": "item3-uuid",
+              "text": "Electron Transport Chain",
+              "correctPosition": 2
+            }
+          ]
+        },
+        {
+          "id": "q3-uuid",
+          "assessmentId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "type": "hotspot",
+          "stem": "Click on the cell membrane:",
+          "position": 2,
+          "difficulty": "easy",
+          "bloomsLevel": "apply",
+          "imageUrl": "https://example.com/images/cell.png",
+          "zones": [
+            {
+              "id": "zone1-uuid",
+              "x": 50,
+              "y": 50,
+              "width": 400,
+              "height": 300,
+              "label": "Cell Membrane",
+              "isCorrect": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "orderingQuestion.schema.json",
+  "title": "Ordering Question Schema",
+  "description": "Question where students must arrange items in correct sequence",
+  "allOf": [
+    {
+      "$ref": "questionBase.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ordering"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "description": "Array of items to be ordered (minimum 2 required)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "description": "Unique identifier for the item"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Item text content"
+              },
+              "correctPosition": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Zero-indexed correct position in the sequence"
+              }
+            },
+            "required": ["id", "text", "correctPosition"]
+          }
+        }
+      },
+      "required": ["items"]
+    }
+  ],
+  "examples": [
+    {
+      "id": "q2-uuid",
+      "assessmentId": "a1-uuid",
+      "type": "ordering",
+      "stem": "Arrange the steps of photosynthesis in the correct order:",
+      "position": 1,
+      "difficulty": "medium",
+      "bloomsLevel": "understand",
+      "items": [
+        {
+          "id": "item1-uuid",
+          "text": "Light energy is absorbed by chlorophyll",
+          "correctPosition": 0
+        },
+        {
+          "id": "item2-uuid",
+          "text": "Water molecules are split (photolysis)",
+          "correctPosition": 1
+        },
+        {
+          "id": "item3-uuid",
+          "text": "ATP and NADPH are produced",
+          "correctPosition": 2
+        },
+        {
+          "id": "item4-uuid",
+          "text": "Carbon dioxide is fixed in the Calvin cycle",
+          "correctPosition": 3
+        },
+        {
+          "id": "item5-uuid",
+          "text": "Glucose is synthesized",
+          "correctPosition": 4
+        }
+      ]
+    }
+  ]
+}
